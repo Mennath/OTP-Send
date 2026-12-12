@@ -23,6 +23,15 @@ export default function OTPVerification() {
       otp: "",
     },
 
+    validate: (values) => {
+  const errors = {};
+
+  if (!/^\d{4}$/.test(values.otp)) {
+    errors.otp = "OTP must be exactly 4 digits";
+  }
+
+  return errors;
+},
     onSubmit: async (values) => {
       try {
         setApiError("");
@@ -56,9 +65,12 @@ export default function OTPVerification() {
     } catch (error) {
       setApiError(error.message);
 
-      if (error.message.toLowerCase().includes("too many")) {
-        setBlocked(true);
-      }
+     if (
+  error.message.toLowerCase().includes("too many") ||
+  error.message.toLowerCase().includes("60 minute")
+) {
+  setBlocked(true);
+}
     } finally {
       setLoadingResend(false);
     }
@@ -108,6 +120,11 @@ export default function OTPVerification() {
             }}
             className="w-full rounded-input border border-border bg-surface px-4 py-4 text-center text-2xl font-bold tracking-widest text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted"
           />
+          {formik.touched.otp && formik.errors.otp && (
+  <p className="text-sm text-red-500">
+    {formik.errors.otp}
+  </p>
+)}
         </div>
 
         {apiError && (

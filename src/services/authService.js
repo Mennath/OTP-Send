@@ -19,14 +19,32 @@ async function request(endpoint, body) {
   return data;
 }
 
+// Register
 export function signup(values) {
   return request("/auth/signup", values);
 }
 
+// Verify OTP
 export function verifyOtp(values) {
   return request("/auth/verify-otp", values);
 }
 
+// Resend OTP
 export function resendOtp(values) {
   return request("/auth/resend-otp", values);
+}
+
+// Login
+export function login(values) {
+  return request("/auth/login", values);
+}
+
+// Forgot Password
+export function forgotPassword(values) {
+  return request("/auth/forgot-password", values);
+}
+
+// Reset Password
+export function resetPassword(values) {
+  return request("/auth/reset-password", values);
 }
